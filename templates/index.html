@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario con Flask</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <div class="card">
+    <h1>Formulario</h1>
+
+    <p>Formulario para interceptar peticiones POST por medio de Wireshark en un servidor sin TLS</p>
+
+    <form method="POST">
+      <label for="secreto">Secreto</label>
+      <input type="text" id="secreto" name="secreto" required>
+
+      <button type="submit">Enviar</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div class="mensaje">
+      <strong>{{ message }}</strong>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+  </div>
+</body>
+
+</html>
